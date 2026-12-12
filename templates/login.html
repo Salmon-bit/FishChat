@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Вход</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='main.css') }}"
+        />
+        <link
+            href="{{ url_for('static', filename='status.css') }}"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='form.css') }}"
+        />
+    </head>
+    <body>
+        <header>
+            <h1>Вход</h1>
+            <p>
+                Чтобы исользовать чат, <strog>войдите</strog> в ваш аккаунт.
+                Если у вас его нет, <a href="/register">зарегистрируйте</a> его.
+            </p>
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+        </header>
+        <main>
+            <form method="POST">
+                <label class="form-row">
+                    <span>Имя пользователя</span>
+                    <input type="text" required name="username" />
+                </label>
+                <label class="form-row">
+                    <span>Пароль</span>
+                    <input type="password" required name="password" />
+                </label>
+                <label class="form-row">
+                    <span>Не выходить из аккаунта</span>
+                    <input type="checkbox" name="checkbox" />
+                </label>
+                <input type="submit" value="Войти" id="submit" />
+            </form>
+        </main>
+        <footer>
+            <p>(C) Гребенчиков Игорь 2026</p>
+        </footer>
+    </body>
+</html>

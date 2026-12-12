@@ -1,0 +1,27 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+}
+
+main {
+    flex: 1;
+}
+
+footer p {
+    padding-top: 1px;
+    padding-bottom: 1px;
+    text-align: center;
+    margin: 0;
+}

@@ -3,7 +3,7 @@ from hashlib import md5
 
 
 def create_database():
-    conn = sqlite3.connect('database.db')
+    conn = sqlite3.connect("database.db")
     cur = conn.cursor()
 
     cur.execute(
@@ -20,17 +20,13 @@ def create_database():
 
 
 def register_user(username: str, password: str, email: str) -> str | None:
-    conn = sqlite3.connect('database.db')
+    conn = sqlite3.connect("database.db")
     cur = conn.cursor()
 
     try:
         cur.execute(
             "INSERT INTO users (username, password, email) VALUES (?, ?, ?)",
-            (
-                username,
-                md5(password.encode()).hexdigest(),
-                email
-            )
+            (username, md5(password.encode()).hexdigest(), email),
         )
     except sqlite3.IntegrityError:
         conn.close()
@@ -39,3 +35,21 @@ def register_user(username: str, password: str, email: str) -> str | None:
     conn.commit()
     conn.close()
     return None
+
+
+def auth_user(username: str, password: str) -> dict:
+    conn = sqlite3.connect("database.db")
+    cur = conn.cursor()
+
+    o = cur.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+    if o is None:
+        return {"success": False, "message": "Пользователь с таким именем не найден"}
+
+    if md5(password.encode()).hexdigest() != o[2]:
+        return {"success": False, "message": "Введенный пароль не верен"}
+
+    return {"success": True, "message": ""}
+
+
+if __name__ == "__main__":
+    print(auth_user("ы", ""))

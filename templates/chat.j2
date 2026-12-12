@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='main.css') }}"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='chat.css') }}"
+        />
+        <title>Fish Chat</title>
+    </head>
+    <body>
+        <header><h1>Fish Chat</h1></header>
+        <main>
+            <div class="chats">
+                {% for chat in chats %}
+                <div class="chat">
+                    <h5>{{ chat.name }}</h5>
+                    <p>{{ chat.messages[-1].text }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="main">
+                {% for message in messages %} {% if message.sender == username
+                %}
+                <div class="self-message">
+                    <h6>{{ message.sender }}</h6>
+                    <p style="display: inline">{{ message.text }}</p>
+                    <p>{{ message.send_time }}</p>
+                </div>
+                {% else %}
+                <div class="message">
+                    <h6>{{ message.sender }}</h6>
+                    <p style="display: inline">{{ message.text }}</p>
+                    <p>{{ message.send_time }}</p>
+                </div>
+                {% endif %} {% endfor %}
+            </div>
+        </main>
+        <footer><p>(C) Гребенчиков Игорь 2026</p></footer>
+    </body>
+</html>
