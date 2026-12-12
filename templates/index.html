@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Fish Chat</title>
+    <link href="{{ url_for('static', filename='index.css') }}" rel="stylesheet"/>
+    <link href="{{ url_for('static', filename='status.css') }}" rel="stylesheet"/>
+</head>
+<body>
+    <main>
+        <h1>Добро пожаловать в FishChat!</h1>
+        <p>Чтобы продолжить общение, пожалуйста <strong>зарегистрируйтесь</strong> или <strong>войдите</strong> в аккаунт</p>
+        {% if success_register %}
+            <p class="success">Вы успешно были зарегистрированы в системе. Теперь, войдите в свой аккаунт.</p>
+        {% endif %}
+        <div class="buttons">
+            <a class="reg_btn" href="/register">Регистрация</a><br>
+            <a class="log_btn" href="/login">Вход</a>
+        </div>
+    </main>
+    <footer>
+        <p>(C) Гребенчиков Игорь 2026</p>
+    </footer>
+</body>
+</html>

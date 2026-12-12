@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Вход</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}"/>
+    <link href="{{ url_for('static', filename='status.css') }}" rel="stylesheet"/>
+</head>
+<body>
+    <main>
+        <h1>Fish Chat</h1>
+        <p>Для того чтобы пользоваться сервисом, пожалуйста, <strong>зарегистрируйтесь</strong>.</p>
+        <form method="POST">
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+            <label class="form-row">
+                Имя пользователя:
+                <input type="text" required name="username">
+            </label>
+            <label class="form-row">
+                Электронная почта:
+                <input type="email" required name="email">
+            </label>
+            <label class="form-row">
+                Пароль:
+                <input type="password" required name="password">
+            </label>
+            <label class="form-row">
+                Повтор пароля:
+                <input type="password" required name="password-repeat">
+            </label>
+            <label class="form-row">
+                Даю согласие на обработку персональных данных
+                <input type="checkbox" required>
+            </label>
+            <input type="submit" id="submit" value="Зарегистрироваться">
+        </form>
+    </main>
+    <footer>
+        <p>(C) Гребенчиков Игорь 2026</p>
+    </footer>
+</body>
+</html>

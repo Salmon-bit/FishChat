@@ -1,0 +1,25 @@
+.error {
+    color: red;
+    background-color: #ffa9ac;
+    border: 2px solid #ff6668;
+    border-radius: 5px;
+    display: block;
+    width: 20rem;
+    text-align: center;
+    margin-inline: auto;
+    margin-top: 0;
+    padding: 2px;
+}
+
+.success {
+    color: #062900;
+    background-color: #80ffb0;
+    border: 2px solid #1bff61;
+    border-radius: 5px;
+    display: block;
+    width: 20rem;
+    text-align: center;
+    margin-inline: auto;
+    margin-top: 0;
+    padding: 2px;
+}

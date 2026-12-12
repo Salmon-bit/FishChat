@@ -1,0 +1,66 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    flex: 1;
+}
+
+footer p {
+    font-family: Arial, sans-serif;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    text-align: center;
+    margin: 0;
+}
+
+form {
+    width: 30rem;
+    margin-inline: auto;
+    text-align: left;
+    border: 2px solid #bdbdbd;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 15px;
+}
+
+input#submit {
+    background-color: #0090ff;
+    color: white;
+    border-radius: 5px;
+    padding: 5px;
+    display: block;
+    width: 20rem;
+    margin-inline: auto;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    font-weight: bold;
+    font-size: 12pt;
+}
+
+input#submit:hover {
+    background-color: #00b1ff;
+    color: white;
+    cursor: pointer;
+}
+
+input#checkbox:hover {
+    cursor: pointer;
+}
