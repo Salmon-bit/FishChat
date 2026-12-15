@@ -19,26 +19,41 @@
             <div class="chats">
                 {% for chat in chats %}
                 <div class="chat">
-                    <h5>{{ chat.name }}</h5>
-                    <p>{{ chat.messages[-1].text }}</p>
+                    <h5 class="chat_name">{{ chat.name }}</h5>
+                    <p class="chat_message">{{ chat.messages[-1].text }}</p>
                 </div>
                 {% endfor %}
             </div>
             <div class="main">
-                {% for message in messages %} {% if message.sender == username
-                %}
-                <div class="self-message">
-                    <h6>{{ message.sender }}</h6>
-                    <p style="display: inline">{{ message.text }}</p>
-                    <p>{{ message.send_time }}</p>
+                <div class="messages">
+                    {% for message in messages %} {% if message.sender == username
+                    %}
+                    <div class="self-message">
+                        <h6 class="sender">{{ message.sender }}</h6>
+                        <p style="display: inline">{{ message.text }}</p>
+                        <p class="small">{{ message.send_time }}</p>
+                    </div>
+                    {% else %}
+                    <div class="message">
+                        <h6 class="sender">{{ message.sender }}</h6>
+                        <p style="display: inline">{{ message.text }}</p>
+                        <p class="small">{{ message.send_time }}</p>
+                    </div>
+                    {% endif %} {% endfor %}
                 </div>
-                {% else %}
-                <div class="message">
-                    <h6>{{ message.sender }}</h6>
-                    <p style="display: inline">{{ message.text }}</p>
-                    <p>{{ message.send_time }}</p>
+                <div class="send">
+                    <form method="POST">
+                        <label>
+                            <input type="text" placeholder="Введите сообщение" name="text" id="message" required>
+                        </label>
+                        <button type="submit" class="send_btn" aria-label="Отправить">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                 width="24" height="24" fill="#ffffff">
+                                <path d="M3,20V4l19,8L3,20Zm2-3l11.85-5L5,7v3.5L11,12L5,13.5V17Zm0,0V12V7v3.5v3V17Z"/>
+                            </svg>
+                        </button>
+                    </form>
                 </div>
-                {% endif %} {% endfor %}
             </div>
         </main>
         <footer><p>(C) Гребенчиков Игорь 2026</p></footer>

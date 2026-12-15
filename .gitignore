@@ -4,3 +4,4 @@ database.db
 venv
 *.pyc
 *__pycache__*
+secret.txt
